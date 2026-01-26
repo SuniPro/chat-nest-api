@@ -1,9 +1,23 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
+import { ChatModule } from "./chat/chat.module";
+import { SupabaseModule } from "./libs/db/supabase.module";
+import { WorkspaceModule } from "./workspace/workspace.module";
+import { UserModule } from "./user/user.module";
 
 @Module({
-  imports: [],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ".env",
+    }),
+    ChatModule,
+    SupabaseModule,
+    WorkspaceModule,
+    UserModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
